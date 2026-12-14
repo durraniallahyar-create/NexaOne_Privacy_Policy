@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Play Console Compliance & Readiness Document — NexaOne</title>
+<style>
+  :root {
+    --blue: #2447b8;
+    --dark: #1b2430;
+    --gray: #526071;
+    --border: #d9dee6;
+    --bg: #ffffff;
+    --table-head-bg: #eef1f7;
+    --table-alt-bg: #f7f9fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    background: #f3f5f9;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 48px 56px 64px;
+    box-shadow: 0 2px 14px rgba(27, 36, 48, 0.08);
+  }
+  .eyebrow {
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 9pt;
+    letter-spacing: 0.04em;
+    margin: 0 0 6px;
+  }
+  h1.main-title {
+    color: var(--dark);
+    font-size: 19pt;
+    font-weight: 700;
+    margin: 0 0 14px;
+  }
+  .subtitle {
+    color: var(--gray);
+    font-size: 10.5pt;
+    margin: 0 0 14px;
+  }
+  .meta {
+    color: var(--gray);
+    font-size: 9pt;
+    margin: 0 0 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    white-space: pre-line;
+  }
+  p.body-text {
+    font-size: 10.5pt;
+    margin: 0 0 14px;
+  }
+  h2.section {
+    color: var(--blue);
+    font-size: 13.5pt;
+    font-weight: 700;
+    margin: 32px 0 10px;
+  }
+  h3.subsection {
+    color: var(--dark);
+    font-size: 11.5pt;
+    font-weight: 700;
+    margin: 22px 0 10px;
+  }
+  ul.bullets {
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
+  ul.bullets li {
+    font-size: 10.5pt;
+    margin-bottom: 8px;
+  }
+  ul.bullets li strong {
+    color: var(--dark);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 20px;
+    font-size: 9.5pt;
+  }
+  table caption { display: none; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    white-space: pre-line;
+  }
+  th {
+    background: var(--table-head-bg);
+    color: var(--dark);
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background: var(--table-alt-bg);
+  }
+  table.single-cell td {
+    background: var(--table-head-bg);
+    font-weight: 600;
+  }
+  table.dos-donts td:first-child {
+    color: #166534;
+  }
+  table.dos-donts td:last-child {
+    color: #991b1b;
+  }
+  .footer-space { height: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">GOOGLE PLAY CONSOLE COMPLIANCE &amp; READINESS DOCUMENT</p>
+  <h1 class="main-title">How NexaOne Meets Every Google Play Console Requirement</h1>
+  <p class="subtitle">A plain-language, verified compliance guide prepared specifically for NexaOne (Smart Launcher &amp; App Hub) by Allah Yar Durrani.</p>
+  <p class="meta">App: NexaOne  |  Registered Package: com.nexaone.mobile  |  Account Type: Personal Developer Account
+Build: v1.0.10 (Code 11)  |  Target SDK: 36 (Android 16)  |  Min SDK: 24  |  Effective Date: December 12, 2026</p>
+
+  <p class="body-text">Google Play expects every developer—and every profile connected to a Play Console account—to provide honest, verifiable details so users know exactly who built an app and can trust what they install. Because verified developer information appears publicly on Google Play, keeping everything clear, accurate, and consistent across the store listing, the Privacy Policy, and the Android app itself is essential.</p>
+  <p class="body-text">This document walks through every single requirement in Google Play's Console Requirements policy and explains, in plain terms, how NexaOne satisfies each one.</p>
+
+  <h2 class="section">1. Choosing the Right Developer Account Type (§1.1–§1.4)</h2>
+  <p class="body-text">When setting up a Play Console account, Google Play asks developers to choose between a Personal account and an Organisation account. Picking the right one from the start ensures verification goes smoothly. Google requires developers to register as an Organisation whenever an app falls into one of four regulated categories. Here is where NexaOne stands on each:</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Policy Point</th>
+        <th>When Organisation Registration Is Required</th>
+        <th>How This Applies to NexaOne</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1.1 Financial Products &amp; Services</td>
+        <td>Apps offering banking, loans, stock trading, investment funds, cryptocurrency software wallets, or cryptocurrency exchanges (Financial Services policy).</td>
+        <td>Does not apply. NexaOne is a home screen launcher and shortcut organizer, not a financial service. Even though users can group shortcuts to their own banking or wallet apps inside a locked folder (such as Financial Vault) or open websites in the browser, NexaOne never touches bank accounts, credentials, balances, loans, or payments. In Play Console, declare: "My app does not provide financial features."</td>
+      </tr>
+      <tr>
+        <td>1.2 Health Apps</td>
+        <td>Medical apps, clinical tools, and human-subjects research apps (Health app categories).</td>
+        <td>Does not apply. NexaOne has no health, medical, fitness, or clinical research features and collects no health data. In Play Console, declare: "My app does not provide health or medical features."</td>
+      </tr>
+      <tr>
+        <td>1.3 VPN Service Apps</td>
+        <td>Apps approved to use Android's VpnService class (VPN service policy).</td>
+        <td>Does not apply. NexaOne does not declare, invoke, or route any network traffic through Android's VpnService. In Play Console, declare: "My app does not use VpnService."</td>
+      </tr>
+      <tr>
+        <td>1.4 Government Apps</td>
+        <td>Apps developed by or on behalf of a government agency.</td>
+        <td>Does not apply. NexaOne is an independent personal utility app built and maintained solely by Allah Yar Durrani, with no affiliation with any government agency. In Play Console, declare: "My app does not represent a government entity."</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="single-cell">
+    <tbody>
+      <tr>
+        <td>Account Type Decision: Because NexaOne is an everyday Android Home Screen Launcher (Intent.CATEGORY_HOME) and does not fall under §1.1–§1.4, a Personal Developer Account is the right and fully compliant choice.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">2. Providing Accurate Developer Account Details (§2.1 &amp; §2.2)</h2>
+  <p class="body-text">Once the account type is chosen, Google Play requires accurate, verifiable developer information that matches official identity records and any linked payments profile.</p>
+
+  <h3 class="subsection">2.1 Required Developer Account Details</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Requirement</th>
+        <th>What Google Play Requires</th>
+        <th>NexaOne Verified Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>2.1.1 Legal Name &amp; Address</td>
+        <td>Your real legal name and physical address.</td>
+        <td>Allah Yar Durrani
+Peshawar, Khyber Pakhtunkhwa (KPK), Pakistan (enter the complete street address and postal code matching your government ID in Play Console).</td>
+      </tr>
+      <tr>
+        <td>2.1.2 D-U-N-S Number</td>
+        <td>Required only if registering as an Organisation.</td>
+        <td>Not applicable — NexaOne is published under a Personal Developer Account.</td>
+      </tr>
+      <tr>
+        <td>2.1.3 Contact Email &amp; Phone</td>
+        <td>A verified email address and phone number Google Play can use to reach you.</td>
+        <td>An active, verified contact email (privacy@nexaone.mobile or your verified Play Console contact email) and a verified Pakistan mobile phone number kept active on file in Google Play Console.</td>
+      </tr>
+      <tr>
+        <td>2.1.4 Public Developer Email &amp; Phone</td>
+        <td>Developer email address and phone number displayed to users on Google Play where applicable.</td>
+        <td>Public Email: privacy@nexaone.mobile (matching the Privacy Policy verbatim). Public phone number is displayed where applicable under Google Play's Personal Account rules.</td>
+      </tr>
+      <tr>
+        <td>2.1.5 Payment Methods</td>
+        <td>Valid payment methods linked where applicable.</td>
+        <td>Active verified payment method on file for developer account registration. NexaOne is currently free with no Play Billing or in-app purchases, so no merchant payout setup is needed unless paid features are added later.</td>
+      </tr>
+      <tr>
+        <td>2.1.6 Linked Google Payments Profile</td>
+        <td>The Google payments profile connected to your Play Console account.</td>
+        <td>Linked Google Payments Profile must match Allah Yar Durrani and the exact verified physical address in Peshawar, KPK, Pakistan.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection">2.2 Dun &amp; Bradstreet Consistency (Organisation Accounts Only)</h3>
+  <p class="body-text">Because NexaOne operates under a Personal Developer Account, Dun &amp; Bradstreet (D&amp;B) profile matching does not apply right now. If NexaOne ever moves to a registered company under an Organisation account in the future, all Play Console details will be kept completely consistent with the organisation's D&amp;B record.</p>
+
+  <h2 class="section">3. Completing Every Pre-Submission App Requirement (§3.1–§3.4)</h2>
+  <p class="body-text">Before submitting a new build or update to Google Play, four core checkpoints must be in place and kept up to date.</p>
+
+  <h3 class="subsection">3.1 Accurate App Information &amp; Metadata</h3>
+  <p class="body-text">Everything shown on NexaOne's Play Store page—its title, description, category, and screenshots—must reflect what the app actually does without exaggeration or misleading claims:</p>
+  <ul class="bullets">
+    <li><strong>Name &amp; Category:</strong> NexaOne (Smart Launcher &amp; App Hub) under Personalization as an official Android Home Screen Launcher (Intent.CATEGORY_HOME).</li>
+    <li><strong>Real Features Built into NexaOne:</strong> Organizes installed apps and 312 curated web/native shortcuts across 8 categories (default_apps_catalog.csv); fast on-device search; optional fingerprint/PIN folder lock (BiometricPrompt) paired with FLAG_SECURE screenshot blocking; a hardened built-in HTTPS WebView and Chrome Custom Tabs; a Wallpaper Studio using Android's privacy-friendly Photo Picker and Storage Access Framework (SAF); a local File Vault for pinning local documents; and an encrypted on-device Room database powered by SQLCipher AES-256.</li>
+    <li><strong>Monetization Honesty:</strong> Declare Contains Ads: No and In-App Purchases: No.</li>
+  </ul>
+
+  <h3 class="subsection">3.2 Privacy Policy &amp; Data Safety Section</h3>
+  <p class="body-text">NexaOne is designed around a straightforward promise: your data stays on your phone. To document that clearly for Google Play and for users:</p>
+  <ul class="bullets">
+    <li><strong>Live Privacy Policy URL:</strong> Host privacy_policy.html at a public, non-editable HTTPS web address (no sign-in wall and not a downloadable PDF), add that link in Play Console &gt; Policy &gt; App content &gt; Privacy policy, and keep the offline copy bundled in app/src/main/assets/privacy_policy.html in sync.</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Data Safety Questionnaire Item</th>
+        <th>NexaOne Answer</th>
+        <th>Verified Technical Basis</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Data collected or shared off-device</td>
+        <td>No (0 collected, 0 shared)</td>
+        <td>Zero personal info, location, financial, health, messages, contacts, photos, files, crash logs, app activity, or device IDs leave the phone.</td>
+      </tr>
+      <tr>
+        <td>Installed apps list</td>
+        <td>Processed strictly on-device only</td>
+        <td>Queried locally via Android PackageManager so the launcher can display icons and open apps—never collected or sent to any server.</td>
+      </tr>
+      <tr>
+        <td>Google Advertising ID (AD_ID)</td>
+        <td>Not declared / Not used</td>
+        <td>No AD_ID permission anywhere in the app or dependencies.</td>
+      </tr>
+      <tr>
+        <td>Data encrypted in transit</td>
+        <td>Yes</td>
+        <td>network_security_config.xml blocks all unencrypted HTTP traffic (cleartextTrafficPermitted="false").</td>
+      </tr>
+      <tr>
+        <td>Data encrypted at rest</td>
+        <td>Yes</td>
+        <td>Local database encrypted with SQLCipher AES-256 (AppDatabase.kt) and wrapped with Android Keystore AES-256-GCM keys (EncryptedStorageManager.kt).</td>
+      </tr>
+      <tr>
+        <td>User data deletion provided</td>
+        <td>Yes</td>
+        <td>Immediate deletion through in-app controls (Sign Out, Remove Custom Image, Reset Theme), Android Clear Storage, or uninstalling the app.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection">3.3 Active Demo Account, Sign-In Details &amp; Review Resources</h3>
+  <p class="body-text">Google Play reviewers need to test every screen smoothly without hitting a dead end. Because NexaOne starts on a local welcome screen (AuthScreen.kt) followed by a quick onboarding step (OnboardingScreen.kt), and also lets users test a biometric lock on sensitive folders, paste these exact working instructions into Play Console &gt; Policy &gt; App content &gt; App access. No QR code, OTP, or external server is required.</p>
+
+  <table class="single-cell">
+    <tbody>
+      <tr>
+        <td>Copy-and-Paste Reviewer Instructions for Play Console (App Access)
+Label:      NexaOne Full Review Access (Instant Trial &amp; Demo Sign-In)
+Email:      reviewer@nexaone.mobile
+Password:   Review2026!
+
+Instructions for Google Play Reviewers:
+NexaOne works 100% on-device. No remote login server, OTP, or QR code is needed.
+
+1. Welcome Screen (choose either option):
+   - Fastest option: Tap "Start 7-Day Free Trial (Instant)" to enter right away without typing credentials.
+   - Email sign-in option: Enter reviewer@nexaone.mobile and password Review2026! (any valid email and 6+ character password works locally on-device), then tap "Sign In".
+
+2. Onboarding Screen:
+   - Tap "Got It" to open the main NexaOne Home Screen Launcher and App Hub.
+
+3. Testing the Optional Biometric Folder Lock:
+   - Sensitive folders (such as Financial Vault) use Android's system BiometricPrompt.
+   - Unlock them using the Android emulator fingerprint gesture or device PIN/pattern. On test devices with no biometrics or lock screen enrolled, the folder unlocks automatically so every screen can be inspected.
+
+4. Full Access:
+   - All 8 categories, 312 catalog shortcuts, Wallpaper Studio, local SAF document pinning, and the hardened HTTPS browser are immediately available.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection">3.4 Registering Your App Package Name (Android Developer Verification)</h3>
+  <p class="body-text">To meet Android developer verification requirements, your app's package name must be registered in Google Play Console and match your signed release bundle and Privacy Policy character for character.</p>
+
+  <table class="single-cell">
+    <tbody>
+      <tr>
+        <td>Quick Pre-Upload Check for Your Build: Right now, line 15 of app/build.gradle.kts has applicationId = "com.nexaone.launcher", while your Play Console registration and Privacy Policy use com.nexaone.mobile. Before building your final signed .aab, make sure applicationId in app/build.gradle.kts is updated to com.nexaone.mobile (or that all three places use the exact same package ID). Also note that AndroidManifest.xml currently uses privacy-friendly scoped &lt;queries&gt; rather than QUERY_ALL_PACKAGES; if you keep scoped &lt;queries&gt;, you will not trigger the extra QUERY_ALL_PACKAGES permission form, whereas if you add it later, you will submit the declaration under "Device search and launchers" with your demo video.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section">4. User Experience, Third-Party SDKs, Families Policy &amp; Legal Responsibility</h2>
+  <p class="body-text">Beyond the setup forms, Google Play expects every published app to deliver a solid experience and follow the full Developer Programme Policies:</p>
+  <ul class="bullets">
+    <li><strong>Stable, Responsive User Experience:</strong> NexaOne targets Android 16 (targetSdk = 36, minSdk = 24), adapts cleanly across phones, foldables, and tablets (resizeableActivity="true"), supports edge-to-edge layouts and predictive back navigation, enables R8 release optimization with full native debug symbols, and uses 16 KB page-size aligned SQLCipher (4.6.1). Privacy protections are built right in: android:allowBackup="false", strict HTTPS-only networking, FLAG_SECURE on locked folders, and a locked-down WebView (allowFileAccess = false, allowContentAccess = false, mixed content blocked, camera/mic/geolocation denied, and APK downloads blocked).</li>
+    <li><strong>Ad Networks, Analytics &amp; Third-Party SDKs:</strong> A direct check of app/build.gradle.kts and gradle/libs.versions.toml confirms that NexaOne includes zero ad networks, zero analytics services, and zero remote crash-tracking SDKs. Every dependency is a trusted Jetpack/AndroidX or standard open-source library (Compose, Room, Biometric, Browser, WebKit, Palette, Dagger Hilt, SQLCipher, Coil, OpenCSV, Gson, Timber, Coroutines, and play-services-base), all compliant with Google Play Developer Programme Policies.</li>
+    <li><strong>Target Audience &amp; Families Policy:</strong> NexaOne is built for a general audience aged 13 and older. In Play Console's Target audience and content section, select 13–15, 16–17, and 18 and over (never under 13), and confirm that the listing is not designed to appeal to children. NexaOne complies with COPPA and Google Play's Families Policy.</li>
+    <li><strong>Developer Distribution Agreement (DDA) &amp; Ongoing Policy Review:</strong> As the developer of NexaOne, Allah Yar Durrani takes full responsibility for reviewing the Developer Distribution Agreement and all Google Play Developer Programme Policies before every release to keep the app compliant over time.</li>
+  </ul>
+
+  <h2 class="section">5. Key Considerations: Do's &amp; Don'ts for NexaOne</h2>
+  <table class="dos-donts">
+    <thead>
+      <tr>
+        <th>Do</th>
+        <th>Don't</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>• Provide accurate legal and contact details — Keep Allah Yar Durrani's legal name, Peshawar, KPK, Pakistan address, verified phone, privacy@nexaone.mobile, and Google Payments Profile accurate and matching everywhere.
+• Register as an Organisation if ever needed — NexaOne is a general-utility launcher today (Personal Account), but if financial, health, VPN, or government features are ever added, switch to an Organisation account first.
+• Register your app package name — Register com.nexaone.mobile in Play Console and keep applicationId in Gradle matched to satisfy Android developer verification.</td>
+        <td>• Don't leave out required developer or app information — Complete every field across §2.1.1–§2.1.6 and §3.1–§3.4 before clicking submit.
+• Don't enter inaccurate or unverifiable details — Never guess an address, use a mismatching email, or make claims in your listing or Data Safety form that do not match the actual app code.
+• Don't leave outdated sign-in details in Play Console — Whenever the welcome screen, trial button, or onboarding changes, update the §3.3 App Access notes right away so reviewers are never blocked.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer-space"></div>
+</div>
+</body>
+</html>
